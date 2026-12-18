@@ -41,3 +41,13 @@ The app then appears on the home screen with its own icon and opens full screen.
 - Customers cannot see your menus until a server is added (next phase).
 - **Offline:** after the first visit the app opens without internet. The QR codes and fonts need to have been loaded once.
 - **Updating:** after you publish a new version, reopen the app twice to load it.
+
+## PayPal payments
+1. Create a free PayPal Business account and open developer.paypal.com > **Apps & Credentials**.
+2. Create an app (Sandbox first). Copy its **Client ID**. Never share the Secret.
+3. In the app, open the **Items** tab > **Checkout & payments** and paste the Client ID. Optionally add a **PayPal.Me username** as a fallback.
+4. Set which options customers can use (Dine in, Pickup, Delivery) and the extra fee for each. Add your restaurant address for pickup.
+5. Test with a Sandbox buyer account. When everything works, replace the Sandbox Client ID with your **Live** Client ID.
+
+PayPal buttons only load when the app runs at its own web address (for example on Netlify), not inside a preview window.
+The payment result is confirmed in the customer's browser. For a bank-grade check of every payment, a server is needed (next phase). Always compare orders with your PayPal activity page.

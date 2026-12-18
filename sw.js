@@ -1,5 +1,5 @@
 /* Menu Builder service worker: offline app shell + cached fonts/libraries */
-const V = "menu-builder-v2";
+const V = "menu-builder-v8";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -36,6 +36,9 @@ self.addEventListener("fetch", e => {
     );
     return;
   }
+
+  // PayPal must always go to the network.
+  if (u.hostname.indexOf("paypal") !== -1 || u.hostname.indexOf("paypalobjects") !== -1) return;
 
   // Fonts and the QR library: serve from cache, refresh in the background.
   e.respondWith(
