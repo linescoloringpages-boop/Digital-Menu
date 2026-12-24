@@ -1,5 +1,5 @@
 /* Menu Builder service worker: offline app shell + cached fonts/libraries */
-const V = "menu-builder-v8";
+const V = "menu-builder-v9";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
